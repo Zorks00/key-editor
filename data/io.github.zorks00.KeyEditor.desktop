@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Key Editor
+GenericName=Key Remapper
+Comment=Turn unused keys into other keys, shortcuts, text or macros
+Exec=key-editor
+Icon=io.github.zorks00.KeyEditor
+Terminal=false
+Categories=Settings;HardwareSettings;
+Keywords=keyboard;remap;macro;key;shortcut;
+StartupWMClass=io.github.zorks00.KeyEditor

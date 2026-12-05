@@ -1,0 +1,27 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Which key did you change, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: Distribution and desktop
+      placeholder: e.g. Fedora 45, GNOME on Wayland
+  - type: textarea
+    id: status
+    attributes:
+      label: Output of `keyedit` and `keyedit keyboards`
+      render: text
+  - type: textarea
+    id: log
+    attributes:
+      label: Service log (optional)
+      description: "`journalctl -u keyeditord -b --no-pager | tail -50`"
+      render: text

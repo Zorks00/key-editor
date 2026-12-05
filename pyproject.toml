@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "key-editor"
+version = "0.1.7"
+description = "Remap unused keys and run macros on Linux (a Fan Editor extra)"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Zorks00" }]
+dependencies = ["evdev>=1.6", "dbus-fast>=2.0"]
+
+[project.optional-dependencies]
+gui = ["PySide6-Essentials>=6.6"]  # Widgets, DBus, Network: no QML/WebEngine
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+keyedit = "keyeditor.cli.main:main"
+keyeditord = "keyeditor.daemon.main:main"
+
+[project.gui-scripts]
+key-editor = "keyeditor.gui.app:main"
+
+[project.urls]
+Homepage = "https://github.com/Zorks00/key-editor"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+keyeditor = ["gui/*.svg", "gui/fonts/*.ttf", "gui/fonts/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
